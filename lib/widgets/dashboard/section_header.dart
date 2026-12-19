@@ -1,0 +1,52 @@
+import 'package:flutter/material.dart';
+
+import '../../theme/app_theme.dart';
+
+class SectionHeader extends StatelessWidget {
+  final String title;
+  final String? trailing;
+  final Widget? action;
+
+  final EdgeInsetsGeometry padding;
+
+  const SectionHeader({
+    super.key,
+    required this.title,
+    this.trailing,
+    this.action,
+    this.padding = const EdgeInsets.only(top: 26, bottom: 12),
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: padding,
+      child: Row(
+        children: <Widget>[
+          Expanded(
+            child: Text(
+              title,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w700,
+                letterSpacing: -0.3,
+                color: AppColors.ink,
+              ),
+            ),
+          ),
+          if (trailing != null)
+            Text(
+              trailing!,
+              style: const TextStyle(fontSize: 10, color: AppColors.muted),
+            ),
+          if (action != null) ...<Widget>[
+            const SizedBox(width: 4),
+            action!,
+          ],
+        ],
+      ),
+    );
+  }
+}
